@@ -1,5 +1,6 @@
 ---
-output: html_document
+title: "CHART: a tool for scoring-based fish habitat compensation analysis incorporating uncertainty"
+output: pdf_document
 ---
 
 ```{r setup, include=FALSE}

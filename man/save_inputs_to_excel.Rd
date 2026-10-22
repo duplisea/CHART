@@ -15,7 +15,27 @@ save_inputs_to_excel(input, filepath)
 Invisibly \code{NULL}. The file is written as a side-effect.
 }
 \description{
-Writes the current Shiny input state to a three-sheet Excel file:
-\code{General_Setup}, \code{Factor_Names}, and \code{Factor_Values}.
-Intended to be called inside a Shiny \code{downloadHandler}.
+Writes the current Shiny input state to a four-sheet Excel file:
+\code{General_Setup}, \code{Factor_Names}, \code{Factor_Values}, and
+\code{Documentation}. Intended to be called inside a Shiny
+\code{downloadHandler}.
+}
+\details{
+The \code{Documentation} sheet was added to support the Shiny app's
+Documentation tab, which records the evidentiary basis for each
+ecosystem-service factor's score ranges and decision weight. For each of
+the five factors it writes, in both English and French: the references
+or evidence supporting the score ranges (\code{References_EN/FR}), the
+narrative reasoning behind those ranges
+(\code{Narrative_EN/FR}), and the justification for the assigned decision
+weight (\code{Weight_Justification_EN/FR}). Project-level rationale
+(\code{project_notes_en}, \code{project_notes_fr}) is appended to the
+\code{General_Setup} sheet rather than given its own sheet, since it
+applies to the whole project rather than to one factor. Fields that have
+not been filled in are written as empty strings rather than \code{NA}, so
+that re-loading the workbook with \code{\link{load_inputs_from_excel}}
+and \code{\link{safe_chr}} behaves predictably.
+}
+\seealso{
+\code{\link{load_inputs_from_excel}}, \code{\link{collect_doc_fields}}
 }

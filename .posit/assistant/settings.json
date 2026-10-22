@@ -1,0 +1,15 @@
+{
+  "permission": {
+    "edit": {
+      "*": "allow"
+    },
+    "task": {
+      "general": "allow"
+    },
+    "bash": {
+      "git add *": "allow",
+      "git status *": "allow",
+      "git commit *": "allow"
+    }
+  }
+}

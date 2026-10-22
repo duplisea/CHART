@@ -16,7 +16,15 @@ hadd_type_strings(hadd_type, lang = "en", deterioration_pct = 50)
 \code{hadd_type == "deterioration"} (default 50).}
 }
 \value{
-
+A list with three elements:
+\item{label}{Short human-readable label for the HADD type, e.g.
+  \code{"Deterioration (50\%)"} / \code{"Détérioration (50\%)"}.}
+\item{colour}{Hex colour associated with the HADD type:
+  red (\code{"#D62728"}) for destruction,
+  orange (\code{"#FF7F0E"}) for deterioration,
+  purple (\code{"#9467BD"}) for perturbation.}
+\item{hadd_bar_label}{Label used for the HADD-area bar in panel p2, e.g.
+  \code{"HADD Area (Destruction)"} / \code{"Zone APDN (Destruction)"}.}
 }
 \description{
 Returns a named list with human-readable HADD type labels and a colour code

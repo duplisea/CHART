@@ -10,16 +10,34 @@ load_inputs_from_excel(filepath)
 \item{filepath}{Character. Path to the \code{.xlsx} file.}
 }
 \value{
-A list with three elements:
-\item{general}{Named list of general setup parameters.}
+A list with four elements:
+\item{general}{Named list of general setup parameters, including
+  \code{project_notes_en} and \code{project_notes_fr} when present.}
 \item{factor_names}{Data frame with columns \code{Factor}, \code{English},
   \code{French}.}
 \item{factor_values}{Data frame with columns \code{Factor}, \code{Weight},
   \code{Destroyed_Min}, \code{Destroyed_Max}, \code{Compensated_Min},
   \code{Compensated_Max}.}
+\item{documentation}{Data frame with columns \code{Factor},
+  \code{Weight_Justification_EN/FR}, \code{References_EN/FR}, and
+  \code{Narrative_EN/FR}, one row per factor; or \code{NULL} if the
+  workbook predates the Documentation sheet.}
 }
 \description{
-Reads the three-sheet workbook produced by
-\code{\link{save_inputs_to_excel}} and returns a structured list suitable
-for updating Shiny inputs via \code{updateTextInput} etc.
+Reads the workbook produced by \code{\link{save_inputs_to_excel}} and
+returns a structured list suitable for updating Shiny inputs via
+\code{updateTextInput}, \code{updateTextAreaInput}, etc.
+}
+\details{
+The \code{Documentation} sheet is read with \code{tryCatch()} so that
+workbooks exported before the Documentation tab existed (i.e. without
+that sheet) still load successfully, with \code{documentation} set to
+\code{NULL}. Callers updating a factor's text inputs from
+\code{documentation} should guard with
+\code{if (!is.null(loaded_data$documentation))} and extract values with
+\code{\link{safe_chr}}, since a blank Excel cell is read back as
+\code{NA} rather than \code{NULL} or \code{""}.
+}
+\seealso{
+\code{\link{save_inputs_to_excel}}, \code{\link{safe_chr}}
 }

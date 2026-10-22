@@ -43,7 +43,7 @@ zero, equal weights (0.2 each) are used.}
 \code{\link{calculate_tcm_details}}.}
 
 \item{baseline_function_pct}{Numeric 0–<100. Existing ecological function
-(%) at the compensation site before
+(\%) at the compensation site before
 improvement. Adjusts the required area by
 \eqn{1 / (1 - baseline\%/100)}. Default 0.}
 

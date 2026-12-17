@@ -1,2 +1,14 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^shiny$
+^extra$
+^publication$
+^readme_files$
+^alex\.spreadsheet\.shiny$
+^CHART_readme\.rmd$
+^readme.*\.rmd$
+^presentation\.plan\.md$
+^CHART_Presentation.*$
+^CHART\.pdf$
+^html_deck_to_pdf\.sh$
+^R/chart\.functions\.backup2april$
